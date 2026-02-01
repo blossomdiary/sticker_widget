@@ -1,28 +1,14 @@
-# sticker_widget
+# Sticker Widget
 
-Core sticker widgets used by sticker_editor_plus.
+Fully customizable core sticker widgets you can drop into any flutter app.
 
 ## Features
 
 - Draggable, rotatable, and resizable sticker box UI.
-- Selection handles (rotate / resize / delete).
+- Customizable selection handles (rotate / resize / delete).
 - Simple models for image and text stickers.
+- Sticker data serialization (import/export) via `toJson` / `fromJson`.
 - Built-in text edit handle for changing the string.
-
-## Getting started
-
-Add the dependency:
-
-```yaml
-dependencies:
-  sticker_widget: ^0.0.1
-```
-
-Then import:
-
-```dart
-import 'package:sticker_widget/sticker_widget.dart';
-```
 
 ## Usage
 
@@ -35,25 +21,10 @@ class StickerDemo extends StatefulWidget {
 }
 
 class _StickerDemoState extends State<StickerDemo> {
-  final PictureModel imageSticker = PictureModel(
-    stringUrl: 'https://picsum.photos/200',
-    top: 120,
-    left: 120,
-    scale: 1,
-    angle: 0,
-    isSelected: true,
-  );
+  final PictureModel imageSticker =
+      PictureModel.fromUrl('https://picsum.photos/200');
 
-  final TextModel textSticker = TextModel(
-    name: 'Hello Sticker',
-    textStyle: const TextStyle(fontSize: 28, color: Colors.black),
-    top: 240,
-    left: 40,
-    scale: 1,
-    angle: 0,
-    isSelected: false,
-    textAlign: TextAlign.left,
-  );
+  final TextModel textSticker = TextModel.fromText('Hello Sticker');
 
   @override
   Widget build(BuildContext context) {
@@ -64,12 +35,12 @@ class _StickerDemoState extends State<StickerDemo> {
             StickerWidget(
               boundWidth: constraints.maxWidth,
               boundHeight: constraints.maxHeight,
-              pictureModel: imageSticker,
+              data: imageSticker,
             ),
-            TextEditingBox(
+            StickerWidget(
               boundWidth: constraints.maxWidth,
               boundHeight: constraints.maxHeight,
-              textModel: textSticker,
+              data: textSticker,
             ),
           ],
         );
@@ -79,14 +50,44 @@ class _StickerDemoState extends State<StickerDemo> {
 }
 ```
 
-## Example
+## Import / Export (JSON)
 
-```bash
-cd example
-flutter run
+You can serialize the current sticker state to JSON and restore it later.
+Both `PictureModel` and `TextModel` provide `toJson()` and `fromJson(...)`.
+
+### Save (export):
+
+```dart
+// Image sticker
+final imageStickerJson = imageSticker.toJson();
+
+// Text sticker
+final textStickerJson = textSticker.toJson();
 ```
 
-## Notes
+### Load (import):
 
-- `StickerWidget` uses a URL or asset path for `stringUrl`.
-- `TextEditingBox` only edits the string; styling can be handled by a higher-level editor.
+```dart
+// Image sticker
+final restoredImageSticker =
+    PictureModel.fromJson(imageStickerJson as Map<String, dynamic>);
+
+// Text sticker
+final restoredTextSticker =
+    TextModel.fromJson(textStickerJson as Map<String, dynamic>);
+
+Stack(
+  children: [
+    StickerWidget(
+      boundWidth: constraints.maxWidth,
+      boundHeight: constraints.maxHeight,
+      data: restoredImageSticker,
+    ),
+    StickerWidget(
+      boundWidth: constraints.maxWidth,
+      boundHeight: constraints.maxHeight,
+      data: restoredTextSticker,
+    ),
+  ],
+);
+```

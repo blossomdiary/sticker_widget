@@ -3,10 +3,8 @@ import 'package:flutter/material.dart';
 
 import '../model/text_model.dart';
 
-typedef TextEditRequest = Future<String?> Function(
-  BuildContext context,
-  String currentText,
-);
+typedef TextEditRequest =
+    Future<String?> Function(BuildContext context, String currentText);
 
 // ignore: must_be_immutable
 class TextEditingBox extends StatefulWidget {
@@ -19,8 +17,6 @@ class TextEditingBox extends StatefulWidget {
   /// Your widget should be move within this [boundHeight]
   final double boundHeight;
 
-  /// For Visibility of editing border
-  bool isSelected;
   bool viewOnly;
 
   /// Custom controller Icons
@@ -29,10 +25,10 @@ class TextEditingBox extends StatefulWidget {
   final Icon? rotateIcon;
   final Icon? closeIcon;
 
-  /// If you use onTap then you Have to manage IsSelected field in TextModel and [isSelected]
+  /// If you use onTap then you Have to manage IsSelected field in TextModel
   final Function()? onTap;
 
-  /// If you use onCancel then you Have to manage IsSelected field in TextModel and [isSelected]
+  /// If you use onCancel then you Have to manage IsSelected field in TextModel
   final Function()? onCancel;
 
   /// Custom request to edit text. When provided, the default dialog is skipped.
@@ -43,20 +39,20 @@ class TextEditingBox extends StatefulWidget {
   /// [TextModel] detail of your picture
   /// [onTap] callback function that called when you tap on [TextEditingBox]
   /// [onCancel] callback function that called when you tap on Cross icon in [TextEditingBox] border
-  TextEditingBox(
-      {super.key,
-      required this.textModel,
-      required this.boundWidth,
-      required this.boundHeight,
-      this.editIcon,
-      this.resizeIcon,
-      this.rotateIcon,
-      this.closeIcon,
-      this.isSelected = false,
-      this.viewOnly = false,
-      this.onCancel,
-      this.onTap,
-      this.onTextEditRequest});
+  TextEditingBox({
+    super.key,
+    required this.textModel,
+    required this.boundWidth,
+    required this.boundHeight,
+    this.editIcon,
+    this.resizeIcon,
+    this.rotateIcon,
+    this.closeIcon,
+    this.viewOnly = false,
+    this.onCancel,
+    this.onTap,
+    this.onTextEditRequest,
+  });
 
   @override
   _TextEditingBoxState createState() => _TextEditingBoxState();
@@ -67,7 +63,6 @@ class _TextEditingBoxState extends State<TextEditingBox> {
 
   @override
   void initState() {
-    widget.textModel.isSelected = widget.isSelected;
     super.initState();
   }
 
@@ -94,18 +89,22 @@ class _TextEditingBoxState extends State<TextEditingBox> {
                   widget.textModel.scale = tap.scale;
                   widget.textModel.angle = tap.rotation;
                 }
-                if ((widget.textModel.left + tap.focalPoint.dx -
+                if ((widget.textModel.left +
+                            tap.focalPoint.dx -
                             deltaOffset.dx) <=
                         widget.boundWidth &&
-                    (widget.textModel.left + tap.focalPoint.dx -
+                    (widget.textModel.left +
+                            tap.focalPoint.dx -
                             deltaOffset.dx) >
                         0) {
                   widget.textModel.left += tap.focalPoint.dx - deltaOffset.dx;
                 }
-                if ((widget.textModel.top + tap.focalPoint.dy -
+                if ((widget.textModel.top +
+                            tap.focalPoint.dy -
                             deltaOffset.dy) <
                         widget.boundHeight &&
-                    (widget.textModel.top + tap.focalPoint.dy -
+                    (widget.textModel.top +
+                            tap.focalPoint.dy -
                             deltaOffset.dy) >
                         0) {
                   widget.textModel.top += tap.focalPoint.dy - deltaOffset.dy;
@@ -121,8 +120,7 @@ class _TextEditingBoxState extends State<TextEditingBox> {
 
               if (widget.onTap == null) {
                 setState(() {
-                  widget.isSelected = !widget.isSelected;
-                  widget.textModel.isSelected = widget.isSelected;
+                  widget.textModel.isSelected = !widget.textModel.isSelected;
                 });
               } else {
                 widget.onTap!();
@@ -139,10 +137,12 @@ class _TextEditingBoxState extends State<TextEditingBox> {
                           ? Colors.grey[600]!
                           : Colors.transparent,
                     ),
-                    child: Text(widget.textModel.name,
-                        style: widget.textModel.textStyle,
-                        textAlign: widget.textModel.textAlign,
-                        textScaleFactor: widget.textModel.scale),
+                    child: Text(
+                      widget.textModel.name,
+                      style: widget.textModel.textStyle,
+                      textAlign: widget.textModel.textAlign,
+                      textScaleFactor: widget.textModel.scale,
+                    ),
                   ),
                 ),
                 Positioned(
@@ -155,23 +155,26 @@ class _TextEditingBoxState extends State<TextEditingBox> {
                       }
 
                       setState(() {
-                        widget.isSelected = false;
                         widget.textModel.isSelected = false;
                       });
                     },
-                    child: widget.isSelected
+                    child: widget.textModel.isSelected
                         ? Container(
                             padding: const EdgeInsets.all(2),
                             decoration: BoxDecoration(
-                                border:
-                                    Border.all(color: Colors.black, width: 1),
-                                shape: BoxShape.circle,
-                                color: Colors.white),
-                            child: widget.closeIcon ??
-                                const Icon(Icons.close,
-                                    color: Colors.black, size: 12),
+                              border: Border.all(color: Colors.black, width: 1),
+                              shape: BoxShape.circle,
+                              color: Colors.white,
+                            ),
+                            child:
+                                widget.closeIcon ??
+                                const Icon(
+                                  Icons.close,
+                                  color: Colors.black,
+                                  size: 12,
+                                ),
                           )
-                        : Container(),
+                        : const SizedBox.shrink(),
                   ),
                 ),
                 Positioned(
@@ -184,19 +187,23 @@ class _TextEditingBoxState extends State<TextEditingBox> {
                       }
                       await _showEditBox(context: context);
                     },
-                    child: widget.isSelected
+                    child: widget.textModel.isSelected
                         ? Container(
                             padding: const EdgeInsets.all(2),
                             decoration: BoxDecoration(
-                                border:
-                                    Border.all(color: Colors.black, width: 1),
-                                shape: BoxShape.circle,
-                                color: Colors.white),
-                            child: widget.editIcon ??
-                                const Icon(Icons.edit,
-                                    color: Colors.black, size: 10),
+                              border: Border.all(color: Colors.black, width: 1),
+                              shape: BoxShape.circle,
+                              color: Colors.white,
+                            ),
+                            child:
+                                widget.editIcon ??
+                                const Icon(
+                                  Icons.edit,
+                                  color: Colors.black,
+                                  size: 10,
+                                ),
                           )
-                        : Container(),
+                        : const SizedBox.shrink(),
                   ),
                 ),
                 Positioned(
@@ -204,22 +211,28 @@ class _TextEditingBoxState extends State<TextEditingBox> {
                   left: 0,
                   child: GestureDetector(
                     onScaleUpdate: (detail) {
-                      setState(() =>
-                          widget.textModel.angle = detail.focalPoint.direction);
+                      setState(
+                        () => widget.textModel.angle =
+                            detail.focalPoint.direction,
+                      );
                     },
-                    child: widget.isSelected
+                    child: widget.textModel.isSelected
                         ? Container(
                             padding: const EdgeInsets.all(2),
                             decoration: BoxDecoration(
-                                border:
-                                    Border.all(color: Colors.black, width: 1),
-                                shape: BoxShape.circle,
-                                color: Colors.white),
-                            child: widget.rotateIcon ??
-                                const Icon(Icons.rotate_right,
-                                    color: Colors.black, size: 10),
+                              border: Border.all(color: Colors.black, width: 1),
+                              shape: BoxShape.circle,
+                              color: Colors.white,
+                            ),
+                            child:
+                                widget.rotateIcon ??
+                                const Icon(
+                                  Icons.rotate_right,
+                                  color: Colors.black,
+                                  size: 10,
+                                ),
                           )
-                        : Container(),
+                        : const SizedBox.shrink(),
                   ),
                 ),
                 Positioned(
@@ -235,19 +248,23 @@ class _TextEditingBoxState extends State<TextEditingBox> {
                         setState(() => widget.textModel.scale += 0.01);
                       }
                     },
-                    child: widget.isSelected
+                    child: widget.textModel.isSelected
                         ? Container(
                             padding: const EdgeInsets.all(2),
                             decoration: BoxDecoration(
-                                border:
-                                    Border.all(color: Colors.black, width: 1),
-                                color: Colors.white,
-                                shape: BoxShape.circle),
-                            child: widget.resizeIcon ??
-                                const Icon(Icons.crop,
-                                    color: Colors.black, size: 10),
+                              border: Border.all(color: Colors.black, width: 1),
+                              color: Colors.white,
+                              shape: BoxShape.circle,
+                            ),
+                            child:
+                                widget.resizeIcon ??
+                                const Icon(
+                                  Icons.crop,
+                                  color: Colors.black,
+                                  size: 10,
+                                ),
                           )
-                        : Container(),
+                        : const SizedBox.shrink(),
                   ),
                 ),
               ],
@@ -292,7 +309,7 @@ class _TextEditingBoxState extends State<TextEditingBox> {
                 setState(() => widget.textModel.name = controller.text);
                 Navigator.pop(context);
               },
-            )
+            ),
           ],
         );
       },

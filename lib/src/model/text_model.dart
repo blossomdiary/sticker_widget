@@ -20,6 +20,28 @@ class TextModel {
       required this.scale,
       required this.left});
 
+  factory TextModel.fromText(
+    String text, {
+    TextStyle? textStyle,
+    double top = 0,
+    double left = 0,
+    double scale = 1,
+    double angle = 0,
+    bool isSelected = false,
+    TextAlign textAlign = TextAlign.left,
+  }) {
+    return TextModel(
+      name: text,
+      textStyle: textStyle ?? const TextStyle(),
+      top: top,
+      left: left,
+      scale: scale,
+      angle: angle,
+      isSelected: isSelected,
+      textAlign: textAlign,
+    );
+  }
+
   TextModel.fromJson(Map<String, dynamic> data)
       : name = data['text'] ?? '',
         textStyle = TextStyle(

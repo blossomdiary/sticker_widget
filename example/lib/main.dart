@@ -29,36 +29,28 @@ class StickerWidgetDemo extends StatefulWidget {
 }
 
 class _StickerWidgetDemoState extends State<StickerWidgetDemo> {
-  final PictureModel _imageSticker = PictureModel(
-    stringUrl: 'https://picsum.photos/200',
+  final PictureModel _imageSticker = PictureModel.fromUrl(
+    'https://picsum.photos/200',
     top: 120,
     left: 120,
-    scale: 1,
-    angle: 0,
-    isSelected: true,
+    scale: 2,
   );
 
-  final TextModel _textSticker = TextModel(
-    name: 'Hello Sticker',
+  final TextModel _textSticker = TextModel.fromText(
+    'Hello Sticker',
+    top: 240,
+    left: 40,
     textStyle: const TextStyle(
       fontSize: 28,
       color: Colors.black,
       fontWeight: FontWeight.w600,
     ),
-    top: 240,
-    left: 40,
-    scale: 1,
-    angle: 0,
-    isSelected: false,
-    textAlign: TextAlign.left,
   );
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Sticker Editing Widgets'),
-      ),
+      appBar: AppBar(title: const Text('Sticker Editing Widgets')),
       body: LayoutBuilder(
         builder: (context, constraints) {
           final boundWidth = constraints.maxWidth;
@@ -83,12 +75,12 @@ class _StickerWidgetDemoState extends State<StickerWidgetDemo> {
               StickerWidget(
                 boundWidth: boundWidth,
                 boundHeight: boundHeight,
-                pictureModel: _imageSticker,
+                data: _imageSticker,
               ),
-              TextEditingBox(
+              StickerWidget(
                 boundWidth: boundWidth,
                 boundHeight: boundHeight,
-                textModel: _textSticker,
+                data: _textSticker,
               ),
             ],
           );

@@ -1,3 +1,4 @@
 ## 0.0.1
 
-* TODO: Describe initial release.
+* Initial Release
+* Migrated from [sticker_editor_plus](https://github.com/blossomdiary/sticker_editor_plus)

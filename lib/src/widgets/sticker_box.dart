@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../model/picture_model.dart';
 
-class StickerWidget extends StatefulWidget {
+class PictureEditingBox extends StatefulWidget {
   /// Your widget should be move within this [boundWidth]
   final double boundWidth;
 
@@ -27,28 +27,29 @@ class StickerWidget extends StatefulWidget {
   final Icon? rotateIcon;
   final Icon? closeIcon;
 
-  /// Create a [StickerWidget] widget
+  /// Create a [PictureEditingBox] widget
   ///
   /// [pictureModel] detail of your picture
-  /// [onTap] callback function that called when you tap on [StickerWidget]
-  /// [onCancel] callback function that called when you tap on Cross icon in [StickerWidget] border
-  const StickerWidget(
-      {super.key,
-      required this.boundWidth,
-      required this.boundHeight,
-      required this.pictureModel,
-      this.viewOnly = false,
-      this.resizeIcon,
-      this.rotateIcon,
-      this.closeIcon,
-      this.onTap,
-      this.onCancel});
+  /// [onTap] callback function that called when you tap on [PictureEditingBox]
+  /// [onCancel] callback function that called when you tap on Cross icon in [PictureEditingBox] border
+  const PictureEditingBox({
+    super.key,
+    required this.boundWidth,
+    required this.boundHeight,
+    required this.pictureModel,
+    this.viewOnly = false,
+    this.resizeIcon,
+    this.rotateIcon,
+    this.closeIcon,
+    this.onTap,
+    this.onCancel,
+  });
 
   @override
-  _StickerWidgetState createState() => _StickerWidgetState();
+  _PictureEditingBoxState createState() => _PictureEditingBoxState();
 }
 
-class _StickerWidgetState extends State<StickerWidget> {
+class _PictureEditingBoxState extends State<PictureEditingBox> {
   Offset deltaOffset = const Offset(0, 0);
 
   double? lastScale;
@@ -82,9 +83,6 @@ class _StickerWidgetState extends State<StickerWidget> {
                 if (tap.pointerCount == 2) {
                   widget.pictureModel.angle +=
                       tap.rotation - widget.pictureModel.angle;
-
-                  print("onScaleUpdate ==>> ${tap.scale}");
-                  print(['object']);
 
                   if ((tap.scale - lastScale!).isNegative) {
                     widget.pictureModel.scale -= 0.04;
@@ -147,9 +145,14 @@ class _StickerWidgetState extends State<StickerWidget> {
                     child: widget.pictureModel.stringUrl.startsWith('http')
                         ? CachedNetworkImage(
                             imageUrl: widget.pictureModel.stringUrl,
-                            height: 50, width: 50)
-                        : Image.asset(widget.pictureModel.stringUrl,
-                            height: 50, width: 50),
+                            height: 50,
+                            width: 50,
+                          )
+                        : Image.asset(
+                            widget.pictureModel.stringUrl,
+                            height: 50,
+                            width: 50,
+                          ),
                   ),
                 ),
                 Positioned(
@@ -167,15 +170,19 @@ class _StickerWidgetState extends State<StickerWidget> {
                         ? Container(
                             padding: const EdgeInsets.all(2),
                             decoration: BoxDecoration(
-                                border:
-                                    Border.all(color: Colors.black, width: 1),
-                                shape: BoxShape.circle,
-                                color: Colors.white),
-                            child: widget.rotateIcon ??
-                                const Icon(Icons.sync_alt,
-                                    color: Colors.black, size: 12),
+                              border: Border.all(color: Colors.black, width: 1),
+                              shape: BoxShape.circle,
+                              color: Colors.white,
+                            ),
+                            child:
+                                widget.rotateIcon ??
+                                const Icon(
+                                  Icons.sync_alt,
+                                  color: Colors.black,
+                                  size: 12,
+                                ),
                           )
-                        : Container(),
+                        : const SizedBox.shrink(),
                   ),
                 ),
                 Positioned(
@@ -192,42 +199,52 @@ class _StickerWidgetState extends State<StickerWidget> {
                         ? Container(
                             padding: const EdgeInsets.all(2),
                             decoration: BoxDecoration(
-                                border:
-                                    Border.all(color: Colors.black, width: 1),
-                                shape: BoxShape.circle,
-                                color: Colors.white),
-                            child: widget.closeIcon ??
-                                const Icon(Icons.close,
-                                    color: Colors.black, size: 12),
+                              border: Border.all(color: Colors.black, width: 1),
+                              shape: BoxShape.circle,
+                              color: Colors.white,
+                            ),
+                            child:
+                                widget.closeIcon ??
+                                const Icon(
+                                  Icons.close,
+                                  color: Colors.black,
+                                  size: 12,
+                                ),
                           )
-                        : Container(),
+                        : const SizedBox.shrink(),
                   ),
                 ),
                 Positioned(
                   bottom: 3,
                   right: 3,
                   child: GestureDetector(
-                      onPanUpdate: (tap) {
-                        if (tap.delta.dx.isNegative &&
-                            widget.pictureModel.scale > .5) {
-                          setState(() => widget.pictureModel.scale -= 0.05);
-                        } else if (!tap.delta.dx.isNegative &&
-                            widget.pictureModel.scale < 5) {
-                          setState(() => widget.pictureModel.scale += 0.05);
-                        }
-                      },
-                      child: widget.pictureModel.isSelected
-                          ? Container(
-                              padding: const EdgeInsets.all(2),
-                              decoration: BoxDecoration(
-                                  border:
-                                      Border.all(color: Colors.black, width: 1),
-                                  color: Colors.white,
-                                  shape: BoxShape.circle),
-                              child: widget.resizeIcon ??
-                                  const Icon(Icons.crop,
-                                      color: Colors.black, size: 12))
-                          : Container()),
+                    onPanUpdate: (tap) {
+                      if (tap.delta.dx.isNegative &&
+                          widget.pictureModel.scale > .5) {
+                        setState(() => widget.pictureModel.scale -= 0.05);
+                      } else if (!tap.delta.dx.isNegative &&
+                          widget.pictureModel.scale < 5) {
+                        setState(() => widget.pictureModel.scale += 0.05);
+                      }
+                    },
+                    child: widget.pictureModel.isSelected
+                        ? Container(
+                            padding: const EdgeInsets.all(2),
+                            decoration: BoxDecoration(
+                              border: Border.all(color: Colors.black, width: 1),
+                              color: Colors.white,
+                              shape: BoxShape.circle,
+                            ),
+                            child:
+                                widget.resizeIcon ??
+                                const Icon(
+                                  Icons.crop,
+                                  color: Colors.black,
+                                  size: 12,
+                                ),
+                          )
+                        : const SizedBox.shrink(),
+                  ),
                 ),
               ],
             ),

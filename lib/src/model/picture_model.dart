@@ -16,6 +16,24 @@ class PictureModel {
       required this.scale,
       required this.left});
 
+  factory PictureModel.fromUrl(
+    String url, {
+    double top = 0,
+    double left = 0,
+    double scale = 1,
+    double angle = 0,
+    bool isSelected = false,
+  }) {
+    return PictureModel(
+      stringUrl: url,
+      top: top,
+      left: left,
+      scale: scale,
+      angle: angle,
+      isSelected: isSelected,
+    );
+  }
+
   PictureModel.fromJson(Map<String, dynamic> data)
       : stringUrl = data['url'] ?? '',
         top = data['top'] ?? 0,
