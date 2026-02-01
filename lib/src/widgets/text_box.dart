@@ -3,10 +3,11 @@ import 'package:flutter/material.dart';
 
 import '../model/text_model.dart';
 
+/// Callback for providing a custom text editing flow.
 typedef TextEditRequest =
     Future<String?> Function(BuildContext context, String currentText);
 
-// ignore: must_be_immutable
+/// Editable sticker widget for text.
 class TextEditingBox extends StatefulWidget {
   /// TextModel for your text
   final TextModel textModel;
@@ -17,7 +18,8 @@ class TextEditingBox extends StatefulWidget {
   /// Your widget should be move within this [boundHeight]
   final double boundHeight;
 
-  bool viewOnly;
+  /// Disables interaction when true.
+  final bool viewOnly;
 
   /// Custom controller Icons
   final Icon? editIcon;

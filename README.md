@@ -1,9 +1,9 @@
 # Sticker Widget
 
-Fully customizable core sticker widgets you can drop into any flutter app.
+Draggable, rotatable, resizable and customizable sticker widgets for Flutter.
 
 <p align="center">
-  <img src="https://github.com/blossomdiary/sticker_widget/raw/main/docs/thumbnail.png" alt="demo" />
+  <img src="https://github.com/blossomdiary/sticker_widget/raw/main/assets/thumbnail.png" alt="demo" />
 </p>
 
 ## Features

@@ -1,7 +1,14 @@
 name: sticker_widget
-description: "A new Flutter package project."
+description: Draggable, rotatable, and resizable sticker widgets for Flutter.
 version: 0.0.1
-homepage:
+homepage: https://blossomdiary.dev
+repository: https://github.com/blossomdiary/sticker_widget
+topics:
+  - sticker
+  - widget
+  - editor
+  - image
+  - text
 
 environment:
   sdk: ^3.10.7

@@ -1,0 +1,28 @@
+.dart_tool/
+.flutter-plugins-dependencies
+.idea/
+.metadata
+.vscode/
+.git/
+.github/
+*.iml
+*.log
+build/
+coverage/
+pubspec.lock
+
+# Examples
+example/assets
+example/android
+example/ios
+example/macos
+example/web
+example/linux
+example/windows
+example/.dart_tool/
+example/build/
+example/pubspec.lock
+example/.flutter-plugins-dependencies
+
+# README assets
+assets/

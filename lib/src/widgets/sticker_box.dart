@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../model/picture_model.dart';
 
+/// Editable sticker widget for images.
 class PictureEditingBox extends StatefulWidget {
   /// Your widget should be move within this [boundWidth]
   final double boundWidth;
@@ -20,6 +21,7 @@ class PictureEditingBox extends StatefulWidget {
   /// If you use onTap then you Have to manage IsSelected field in PicturModel
   final Function()? onTap;
 
+  /// Disables interaction when true.
   final bool viewOnly;
 
   /// Custom controller Icons

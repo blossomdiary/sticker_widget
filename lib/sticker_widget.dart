@@ -1,3 +1,4 @@
+/// Sticker widgets and models for draggable, resizable, rotatable content.
 library;
 
 export 'src/model/picture_model.dart';

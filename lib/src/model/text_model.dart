@@ -1,15 +1,32 @@
 import 'package:flutter/material.dart';
 
+/// Model describing a text sticker.
 class TextModel {
+  /// Displayed text.
   String name;
+
+  /// Text style for rendering.
   TextStyle textStyle;
+
+  /// Top position inside the sticker bounds.
   double top;
+
+  /// Left position inside the sticker bounds.
   double left;
+
+  /// Whether the sticker is currently selected.
   bool isSelected;
+
+  /// Rotation in radians.
   double angle;
+
+  /// Text alignment.
   TextAlign textAlign;
+
+  /// Scale factor for the text.
   double scale;
 
+  /// Creates a text sticker model.
   TextModel(
       {required this.name,
       required this.textStyle,
@@ -20,6 +37,7 @@ class TextModel {
       required this.scale,
       required this.left});
 
+  /// Creates a text sticker from a string.
   factory TextModel.fromText(
     String text, {
     TextStyle? textStyle,
@@ -42,6 +60,7 @@ class TextModel {
     );
   }
 
+  /// Creates a model from a JSON map.
   TextModel.fromJson(Map<String, dynamic> data)
       : name = data['text'] ?? '',
         textStyle = TextStyle(
@@ -65,6 +84,7 @@ class TextModel {
         isSelected = false,
         textAlign = TextAlign.values[data['textAlign'] ?? 0];
 
+  /// Serializes the model to JSON.
   Map<String, dynamic> toJson() {
     return {
       'text': name,

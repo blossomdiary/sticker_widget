@@ -5,6 +5,7 @@ import '../model/text_model.dart';
 import 'sticker_box.dart';
 import 'text_box.dart';
 
+/// Wrapper that renders either a picture or text sticker.
 class StickerWidget extends StatelessWidget {
   /// Your widget should be move within this [boundWidth]
   final double boundWidth;
@@ -21,6 +22,7 @@ class StickerWidget extends StatelessWidget {
   /// If you use onTap then you Have to manage IsSelected field in model
   final VoidCallback? onTap;
 
+  /// Disables interaction when true.
   final bool viewOnly;
 
   /// Custom controller Icons
@@ -32,6 +34,7 @@ class StickerWidget extends StatelessWidget {
   /// Custom request to edit text. When provided, the default dialog is skipped.
   final TextEditRequest? onTextEditRequest;
 
+  /// Creates a sticker widget for either a [PictureModel] or [TextModel].
   const StickerWidget({
     super.key,
     required this.boundWidth,
