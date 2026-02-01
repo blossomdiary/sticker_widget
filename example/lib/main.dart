@@ -50,7 +50,7 @@ class _StickerWidgetDemoState extends State<StickerWidgetDemo> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Sticker Editing Widgets')),
+      appBar: AppBar(title: const Text('Sticker Widgets')),
       body: LayoutBuilder(
         builder: (context, constraints) {
           final boundWidth = constraints.maxWidth;
