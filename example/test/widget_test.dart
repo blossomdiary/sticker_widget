@@ -1,30 +1,40 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:example/main.dart';
+import 'package:sticker_widget/sticker_widget.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Text sticker renders and toggles selection',
+      (WidgetTester tester) async {
+    final textModel = TextModel.fromText(
+      'Hello Sticker',
+      top: 24,
+      left: 24,
+      textStyle: const TextStyle(fontSize: 18),
+    );
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Stack(
+            children: [
+              StickerWidget(
+                boundWidth: 300,
+                boundHeight: 300,
+                data: textModel,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+    expect(find.text('Hello Sticker'), findsOneWidget);
+    expect(find.byIcon(Icons.edit), findsNothing);
+
+    await tester.tap(find.text('Hello Sticker'));
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.byIcon(Icons.edit), findsOneWidget);
+    expect(textModel.isSelected, true);
   });
 }
