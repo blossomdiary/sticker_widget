@@ -18,6 +18,7 @@ dependencies:
   flutter:
     sdk: flutter
   cached_network_image: ^3.3.1
+  cached_network_lottie: ^0.0.2
   dotted_border: ^3.1.0
 
 dev_dependencies:

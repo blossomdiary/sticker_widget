@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:cached_network_lottie/cached_network_lottie.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 
@@ -55,6 +56,17 @@ class _PictureEditingBoxState extends State<PictureEditingBox> {
   Offset deltaOffset = const Offset(0, 0);
 
   double? lastScale;
+
+  bool _isLottieUrl(String url) {
+    if (!url.startsWith('http')) {
+      return false;
+    }
+    final uri = Uri.tryParse(url);
+    final path = (uri?.path ?? url).toLowerCase();
+    return path.endsWith('.tgs') ||
+        path.endsWith('.json') ||
+        path.endsWith('.lottie');
+  }
 
   @override
   void initState() {
@@ -145,11 +157,17 @@ class _PictureEditingBoxState extends State<PictureEditingBox> {
                           : Colors.transparent,
                     ),
                     child: widget.pictureModel.stringUrl.startsWith('http')
-                        ? CachedNetworkImage(
-                            imageUrl: widget.pictureModel.stringUrl,
-                            height: 50,
-                            width: 50,
-                          )
+                        ? (_isLottieUrl(widget.pictureModel.stringUrl)
+                            ? CachedNetworkLottie(
+                                widget.pictureModel.stringUrl,
+                                height: 50,
+                                width: 50,
+                              )
+                            : CachedNetworkImage(
+                                imageUrl: widget.pictureModel.stringUrl,
+                                height: 50,
+                                width: 50,
+                              ))
                         : Image.asset(
                             widget.pictureModel.stringUrl,
                             height: 50,
